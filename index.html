@@ -21,9 +21,17 @@
 <script src="https://cdn.jsdelivr.net/npm/fflate@0.8.2/umd/index.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/3MFLoader.js"></script>
 
-<link rel="icon" href="data:,">
+<!-- GLTF / GLB LOADER (caixa de presente 3D) -->
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+
+<link rel="icon" type="image/png" href="assets/Logos/favicon-ma.png">
+<link rel="apple-touch-icon" href="assets/Logos/logo-ma-180.png">
 
   <link rel="stylesheet" href="assets/mimoarte.css">
+
+  <!-- TEMA DE NATAL (remover estas duas linhas para voltar ao visual normal) -->
+  <link rel="stylesheet" href="assets/natal.css">
+  <script src="assets/natal.js" defer></script>
 </head>
 
 
@@ -39,7 +47,7 @@
 <nav>
 
 <div class="logo">
-  Mimo <span class="amp">&amp;</span> Arte
+  <img class="logo-img" src="assets/Logos/logo-natal-rotulo.png" alt="Mimo &amp; Arte — papelaria criativa" width="336" height="178">
 </div>
 
 <ul class="nav-links">
@@ -73,6 +81,8 @@ Ver loja
 
 </nav>
 
+<div class="xmas-lights" aria-hidden="true"></div>
+
 </header>
 
 
@@ -84,6 +94,27 @@ Ver loja
 ========================================================= -->
 
 <section class="hero">
+
+<!-- Decoração de Natal do hero (apenas visual) -->
+<div class="xmas-hero-deco" aria-hidden="true">
+  <div class="xmas-trees"></div>
+  <span class="xmas-flake f1"></span>
+  <span class="xmas-flake gold f2"></span>
+  <span class="xmas-flake f3"></span>
+  <span class="xmas-flake gold f4"></span>
+  <span class="xmas-spark s1"></span>
+  <span class="xmas-spark gold s2"></span>
+  <span class="xmas-spark pink s3"></span>
+  <span class="xmas-spark gold s4"></span>
+  <span class="xmas-spark s5"></span>
+  <span class="xmas-spark pink s6"></span>
+  <span class="xmas-bauble b2"></span>
+  <span class="xmas-bauble b1"></span>
+  <span class="xmas-bauble b3"></span>
+  <span class="xmas-branch left"></span>
+  <span class="xmas-branch right"></span>
+  <div class="xmas-drift"></div>
+</div>
 
 <div class="wrap">
 
@@ -135,13 +166,15 @@ Conhecer a loja
 
 <div class="printer-stage reveal">
 
-<canvas class="printer-canvas" id="printer-hero" role="img" aria-label="Caderno aberto 3D com folhas pautadas e lápis coloridos"></canvas>
+<canvas class="printer-canvas" id="printer-hero" role="img" aria-label="Caixa de presente rosa em 3D"></canvas>
 
 <span class="bibo-hint">
 folhas para imaginar
 </span>
 
 </div>
+
+<img class="xmas-gifts" src="assets/natal/gifts.svg" alt="" aria-hidden="true">
 
 </div>
 
@@ -574,7 +607,7 @@ Nossa curadoria
 
 <div class="printer-stage reveal">
 
-<canvas class="printer-canvas" id="printer-about" role="img" aria-label="Caderno aberto 3D com folhas pautadas e lápis coloridos"></canvas>
+<canvas class="printer-canvas" id="printer-about" role="img" aria-label="Caixa de presente rosa em 3D"></canvas>
 
 <span class="bibo-hint">
 folhas para imaginar
@@ -700,6 +733,8 @@ Marcos T.
 
 <div>
 
+<img class="foot-logo" src="assets/Logos/logo-natal-redondo.png" alt="Mimo & Arte — papelaria criativa" width="120" height="120" loading="lazy">
+
 <p
   class="eyebrow"
   style="color:var(--baby-blue);"
@@ -752,7 +787,7 @@ Quero receber
 
 <div class="printer-stage reveal">
 
-<canvas class="printer-canvas" id="printer-footer" role="img" aria-label="Caderno aberto 3D com folhas pautadas e lápis coloridos"></canvas>
+<canvas class="printer-canvas" id="printer-footer" role="img" aria-label="Caixa de presente rosa em 3D"></canvas>
 
 <span class="bibo-hint light">
 folhas para imaginar
@@ -772,6 +807,15 @@ folhas para imaginar
 © 2026 Mimo &amp; Arte. Todos os direitos reservados.
 </span>
 
+<a
+  class="foot-whatsapp"
+  href="https://wa.me/556198139041?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Mimo%20%26%20Arte%20e%20gostaria%20de%20fazer%20um%20pedido."
+  target="_blank"
+  rel="noopener"
+>
+WhatsApp: (61) 9813-9041
+</a>
+
 <span>
 Feito com carinho, papel e um pouco de purpurina.
 </span>
@@ -781,6 +825,25 @@ Feito com carinho, papel e um pouco de purpurina.
 </div>
 
 </footer>
+
+
+
+<!-- =========================================================
+     WHATSAPP (BOTÃO FLUTUANTE)
+========================================================= -->
+
+<a
+  class="whatsapp-float"
+  href="https://wa.me/556198139041?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Mimo%20%26%20Arte%20e%20gostaria%20de%20fazer%20um%20pedido."
+  target="_blank"
+  rel="noopener"
+  aria-label="Falar com a Mimo & Arte pelo WhatsApp: (61) 9813-9041"
+>
+  <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+    <path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9C5 9.9 9.9 5.2 16 5.2s11 4.7 11 10.6-4.9 10.6-11 10.6zm6-7.9c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/>
+  </svg>
+  <span class="whatsapp-label">WhatsApp</span>
+</a>
 
 
 
@@ -929,6 +992,53 @@ revealEls.forEach(
 // ============================================================
 // FUNÇÃO PARA CRIAR A CENA
 // ============================================================
+
+const GIFT_MODEL_URL =
+  encodeURI('assets/3d/pink gift box 3d model.glb');
+
+// Maior dimensão do modelo, em unidades da cena (tamanho fixo).
+const GIFT_MODEL_SIZE = 2.1;
+
+let giftModelPromise = null;
+
+// Carrega o GLB uma única vez e reaproveita nas três cenas.
+function loadGiftModel(){
+
+  if(!giftModelPromise){
+
+    giftModelPromise = new Promise(
+      function(resolve, reject){
+
+        new THREE.GLTFLoader().load(
+          GIFT_MODEL_URL,
+          function(gltf){
+
+            const root = gltf.scene;
+            const box = new THREE.Box3().setFromObject(root);
+            const size = box.getSize(new THREE.Vector3());
+            const center = box.getCenter(new THREE.Vector3());
+            const scale = GIFT_MODEL_SIZE / Math.max(size.x, size.y, size.z, .001);
+
+            resolve({
+              root:root,
+              scale:scale,
+              offset:center.multiplyScalar(-scale)
+            });
+
+          },
+          undefined,
+          reject
+        );
+
+      }
+    );
+
+  }
+
+  return giftModelPromise;
+
+}
+
 
 function initSTLScene(canvas){
 
@@ -1137,146 +1247,27 @@ function initSTLScene(canvas){
 
 
   scene.add(modelGroup);
-  modelGroup.scale.setScalar(.62);
 
-  const materials = {
-    cover:new THREE.MeshStandardMaterial({color:0xAEE2FF,roughness:.58,metalness:.08}),
-    coverDark:new THREE.MeshStandardMaterial({color:0x5AA9D6,roughness:.5,metalness:.08}),
-    ink:new THREE.MeshStandardMaterial({color:0x2E6E96,roughness:.45}),
-    pink:new THREE.MeshStandardMaterial({color:0xFF2E9C,roughness:.4,metalness:.08}),
-    paper:new THREE.MeshStandardMaterial({color:0xFFFAF4,roughness:.82}),
-    line:new THREE.MeshStandardMaterial({color:0xFFD9EF,roughness:.7}),
-    wood:new THREE.MeshStandardMaterial({color:0xC98A5A,roughness:.72}),
-    yellow:new THREE.MeshStandardMaterial({color:0xFFD447,roughness:.48}),
-    green:new THREE.MeshStandardMaterial({color:0x72C69B,roughness:.48}),
-    orange:new THREE.MeshStandardMaterial({color:0xFF956B,roughness:.48}),
-    purple:new THREE.MeshStandardMaterial({color:0x9B8AFB,roughness:.48})
-  };
+  // ==========================================================
+  // CAIXA DE PRESENTE 3D (GLB)
+  // Tamanho fixo: o modelo é normalizado uma única vez e a
+  // câmera não tem zoom. Ele apenas gira.
+  // ==========================================================
 
-  function addBox(parent,size,position,material,bevel){
-    let geometry;
+  loadGiftModel().then(
+    function(source){
+      const model = source.root.clone(true);
 
-    if(bevel){
-      const width = size[0];
-      const depth = size[2];
-      const radius = Math.min(.16,width / 2,depth / 2);
-      const shape = new THREE.Shape();
+      model.scale.setScalar(source.scale);
+      model.position.copy(source.offset);
 
-      shape.moveTo(-width / 2 + radius,-depth / 2);
-      shape.lineTo(width / 2 - radius,-depth / 2);
-      shape.quadraticCurveTo(width / 2,-depth / 2,width / 2,-depth / 2 + radius);
-      shape.lineTo(width / 2,depth / 2 - radius);
-      shape.quadraticCurveTo(width / 2,depth / 2,width / 2 - radius,depth / 2);
-      shape.lineTo(-width / 2 + radius,depth / 2);
-      shape.quadraticCurveTo(-width / 2,depth / 2,-width / 2,depth / 2 - radius);
-      shape.lineTo(-width / 2,-depth / 2 + radius);
-      shape.quadraticCurveTo(-width / 2,-depth / 2,-width / 2 + radius,-depth / 2);
-
-      geometry = new THREE.ExtrudeGeometry(shape,{
-        depth:size[1],
-        bevelEnabled:true,
-        bevelSegments:2,
-        bevelSize:.025,
-        bevelThickness:.025,
-        curveSegments:4
-      });
-      geometry.translate(0,0,-size[1] / 2);
-      geometry.rotateX(Math.PI / 2);
-    }else{
-      geometry = new THREE.BoxGeometry(size[0],size[1],size[2]);
+      modelGroup.add(model);
     }
-
-    const mesh = new THREE.Mesh(geometry,material);
-    mesh.position.set(position[0],position[1],position[2]);
-    mesh.castShadow = true;
-    mesh.receiveShadow = true;
-    parent.add(mesh);
-    return mesh;
-  }
-
-  const notebook = new THREE.Group();
-  notebook.rotation.x = Math.PI / 2;
-  notebook.rotation.y = 0;
-  modelGroup.add(notebook);
-
-  addBox(notebook,[3.9,.12,2.55],[0,-.12,0],materials.coverDark,true);
-  addBox(notebook,[1.82,.08,2.36],[-.94,.02,0],materials.paper,true);
-  addBox(notebook,[1.82,.08,2.36],[.94,.02,0],materials.paper,true);
-  addBox(notebook,[.16,.18,2.48],[0,.04,0],materials.coverDark,true);
-
-  for(let side = -1; side <= 1; side += 2){
-    for(let row = -4; row <= 4; row += 1){
-      addBox(
-        notebook,
-        [1.48,.025,.025],
-        [side * .94,.085,row * .23],
-        materials.line,
-        false
-      );
+  ).catch(
+    function(error){
+      console.error('Erro ao carregar ' + GIFT_MODEL_URL, error);
     }
-  }
-
-  addBox(notebook,[.52,.03,.52],[-1.35,.09,-.73],materials.pink,false);
-  addBox(notebook,[.32,.03,.32],[1.3,.09,.78],materials.coverDark,false);
-  addBox(notebook,[.7,.035,.04],[-1.3,.1,-.2],materials.ink,false);
-  addBox(notebook,[.46,.035,.04],[-1.3,.1,-.08],materials.ink,false);
-
-  for(let index = -3; index <= 3; index += 1){
-    const ring = new THREE.Mesh(
-      new THREE.TorusGeometry(.12,.035,10,20,Math.PI),
-      materials.ink
-    );
-    ring.rotation.x = Math.PI / 6 - .50;
-    ring.position.set(0,.08,index * .32);
-    ring.castShadow = true;
-    notebook.add(ring);
-  }
-
-  function addPencil(position,color,angle){
-    const pencil = new THREE.Group();
-    pencil.position.set(position[0],position[1],position[2]);
-    pencil.rotation.y = angle;
-
-    const body = new THREE.Mesh(
-      new THREE.CylinderGeometry(.09,.09,1.7,8),
-      color
-    );
-    body.rotation.z = Math.PI / 2;
-    body.castShadow = true;
-    pencil.add(body);
-
-    const tip = new THREE.Mesh(
-      new THREE.ConeGeometry(.09,.24,8),
-      materials.wood
-    );
-    tip.rotation.z = -Math.PI / 2;
-    tip.position.x = .98;
-    tip.castShadow = true;
-    pencil.add(tip);
-
-    const graphite = new THREE.Mesh(
-      new THREE.ConeGeometry(.032,.12,8),
-      materials.ink
-    );
-    graphite.rotation.z = -Math.PI / 2;
-    graphite.position.x = 1.06;
-    pencil.add(graphite);
-
-    const eraser = new THREE.Mesh(
-      new THREE.CylinderGeometry(.092,.092,.16,8),
-      materials.pink
-    );
-    eraser.rotation.z = Math.PI / 2;
-    eraser.position.x = -.86;
-    pencil.add(eraser);
-
-    notebook.add(pencil);
-  }
-
-  addPencil([1.35,.18,-1.02],materials.orange,-.12);
-  addPencil([-1.02,.2,1.18],materials.yellow,-.22);
-  addPencil([1.02,.2,1.12],materials.green,.3);
-  addPencil([-.18,.2,-1.28],materials.purple,.52);
+  );
 
   // ==========================================================
   // MATERIAL
@@ -1682,44 +1673,6 @@ function initSTLScene(canvas){
 
 
   // ==========================================================
-  // ZOOM
-  // ==========================================================
-
-  canvas.addEventListener(
-
-    'wheel',
-
-    function(e){
-
-      e.preventDefault();
-
-
-      camera.position.z +=
-        e.deltaY * .003;
-
-
-      camera.position.z =
-        THREE.MathUtils.clamp(
-
-          camera.position.z,
-
-          2.5,
-
-          8
-
-        );
-
-    },
-
-    {
-      passive:false
-    }
-
-  );
-
-
-
-  // ==========================================================
   // RESIZE
   // ==========================================================
 
@@ -1811,27 +1764,21 @@ function initSTLScene(canvas){
     }
 
 
-    const time =
-      clock.getElapsedTime();
-
+    const delta =
+      Math.min(clock.getDelta(), .1);
 
 
     // --------------------------------------------------------
-    // ROTAÇÃO AUTOMÁTICA
-    // --------------------------------------------------------
-
-    // --------------------------------------------------------
-    // FLUTUAÇÃO
+    // ROTAÇÃO AUTOMÁTICA (pausa enquanto o usuário arrasta)
     // --------------------------------------------------------
 
     if(
-      !prefersReducedMotion
+      !prefersReducedMotion &&
+      !dragging
     ){
 
-      modelGroup.position.y =
-        Math.sin(
-          time * 1.2
-        ) * .06;
+      modelGroup.rotation.y +=
+        delta * .6;
 
     }
 
