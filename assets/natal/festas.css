@@ -1,0 +1,231 @@
+﻿/* Natal da Mimo & Arte. Os enfeites não recebem eventos de ponteiro. */
+header.wrap {
+  border-color: #ffdfab77;
+}
+header .btn,
+#brief .btn {
+  background: linear-gradient(110deg, #fff9e8, #ffdfed 70%, #ffd892);
+}
+nav a[aria-current]::after {
+  color: #ffe29c;
+}
+.hero h1 {
+  font-size: clamp(48px, 5.55vw, 90px);
+}
+.hero em {
+  background-image: linear-gradient(105deg, #ff99ca, #ffbfdf 45%, #ffe6a3);
+}
+.hero .badge {
+  color: #fff0cb;
+  border-color: #ffdb9466;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+.badge::before,
+.badge::after,
+.eyebrow::before,
+.eyebrow::after {
+  content: "";
+  display: inline-block;
+  width: 17px;
+  height: 17px;
+  vertical-align: middle;
+  background: url(flake-gold.svg) center/contain no-repeat;
+}
+.eyebrow::before {
+  margin-right: 10px;
+}
+.eyebrow::after {
+  margin-left: 10px;
+}
+@media (min-width: 801px) {
+  .hero {
+    background-image:
+      linear-gradient(0deg, #100f29, transparent 17%), url(noite.webp);
+  }
+  #sobre {
+    background-image:
+      linear-gradient(90deg, #0e102a 10%, #11122ca8 37%, transparent 67%),
+      url(atelie.webp);
+  }
+}
+.showcase,
+.category,
+.product-body,
+#brief,
+footer .wrap {
+  position: relative;
+}
+.showcase::before,
+footer::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 36px;
+  background: url(cordao.svg) center top/216px 36px repeat-x;
+  pointer-events: none;
+}
+#categorias {
+  padding-top: 68px;
+}
+.category::before,
+.category::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 6%;
+  width: 28px;
+  height: 84px;
+  background: url(bauble-gold.svg) center/contain no-repeat;
+  pointer-events: none;
+}
+.category:nth-child(even)::before {
+  background-image: url(bauble-pink.svg);
+}
+.category::after {
+  left: auto;
+  right: 7%;
+  background-image: url(bauble-silver.svg);
+  height: 60px;
+  width: 20px;
+}
+.divider {
+  color: transparent;
+  background: url(bow.svg) center/42px auto no-repeat;
+}
+.product-body {
+  background: linear-gradient(115deg, #ffba7820, transparent 65%);
+}
+.product-body .order {
+  color: #ffdda4;
+}
+.product-body .order:hover {
+  color: white;
+}
+.product-body::before {
+  content: "";
+  height: 2px;
+  position: absolute;
+  inset: 0 0 auto;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #ffd599,
+    #ffacc9,
+    transparent
+  );
+}
+#brief {
+  border-color: #ffda9666;
+}
+#brief::before {
+  content: "";
+  position: absolute;
+  top: -27px;
+  right: 9%;
+  width: 68px;
+  height: 55px;
+  background: url(bow.svg) center/contain no-repeat;
+  pointer-events: none;
+}
+.testi-card.glass {
+  border-top-color: #fada9c99;
+}
+.testi-card .who::after {
+  content: "";
+  margin-left: auto;
+  width: 26px;
+  height: 26px;
+  flex: none;
+  background: url(flake-gold.svg) center/contain no-repeat;
+  opacity: 0.75;
+}
+footer {
+  background:
+    radial-gradient(ellipse at 15% -40%, #46438588, transparent 64%),
+    linear-gradient(160deg, #191732, #0a091d);
+}
+footer .footer-grid {
+  padding-top: 78px;
+}
+footer .footer-base {
+  position: relative;
+}
+footer .footer-base::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  right: 0;
+  width: 108px;
+  height: 68px;
+  background: url(gifts.svg) right bottom/contain no-repeat;
+  pointer-events: none;
+}
+@media (max-width: 800px) {
+  .hero h1 {
+    font-size: clamp(38px, 11vw, 60px);
+  }
+  .hero::after {
+    background-image: url(noite.webp);
+    background-position: 88% center;
+  }
+  #sobre {
+    background-image:
+      linear-gradient(#10112d 0 5%, transparent 32%), url(atelie.webp);
+  }
+  .category::before {
+    height: 52px;
+    width: 18px;
+  }
+  .category::after {
+    height: 38px;
+    width: 13px;
+  }
+  .product-body {
+    padding: 22px;
+  }
+  .testi-card .who::after {
+    width: 18px;
+    height: 18px;
+  }
+  footer .footer-base::before {
+    width: 74px;
+    height: 48px;
+  }
+}
+@media (max-width: 520px) {
+  footer .footer-grid {
+    padding-bottom: 86px;
+  }
+  footer .footer-base::before {
+    right: 50%;
+    transform: translateX(50%);
+    width: 98px;
+    height: 66px;
+  }
+  .hero .badge {
+    font-size: 11px;
+  }
+}
+@media (min-width: 801px) and (max-width: 1160px) {
+  .hero {
+    background-position: 60% center;
+  }
+  .testi-card .who::after {
+    display: none;
+  }
+  .category::before {
+    height: 54px;
+    width: 18px;
+  }
+  .category::after {
+    height: 42px;
+    width: 14px;
+  }
+}
+@media (min-width: 521px) and (max-width: 800px) {
+  footer .footer-grid {
+    padding-bottom: 62px;
+  }
+}
